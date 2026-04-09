@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Список абонементів</title>
+  <link rel="stylesheet" href="/subscriptions.css" />
+</head>
+<body>
+  <h1>Список абонементів</h1>
+  <div class="top">
+    <a class="btn" href="/subscriptions/new">Створити новий</a>
+    <span class="muted">Відвідувач / зал — коротко (ім’я)</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Тип</th>
+        <th>Ціна</th>
+        <th>Початок</th>
+        <th>Кінець</th>
+        <th>Відвідувач</th>
+        <th>Зал</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!subs.length) { %>
+        <tr>
+          <td colspan="8">Поки немає записів</td>
+        </tr>
+      <% } %>
+      <% subs.forEach(function (s) { %>
+        <tr>
+          <td><%= s.id %></td>
+          <td><%= s.kind === 'yearly' ? 'річний' : 'місячний' %></td>
+          <td><%= s.price %></td>
+          <td><%= s.start instanceof Date ? s.start.toISOString().slice(0, 10) : s.start %></td>
+          <td><%= s.end instanceof Date ? s.end.toISOString().slice(0, 10) : s.end %></td>
+          <td><%= s.user ? s.user.name : '—' %></td>
+          <td><%= s.gym ? s.gym.name : '—' %></td>
+          <td class="actions">
+            <a class="btn btn--ghost" href="/subscriptions/<%= s.id %>">Редагувати</a>
+            <form method="post" action="/subscriptions/<%= s.id %>/delete">
+              <button class="btn btn--danger" type="submit">Видалити</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</body>
+</html>

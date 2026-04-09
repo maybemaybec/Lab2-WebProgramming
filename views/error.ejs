@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/subscriptions.css" />
+  <style>
+    .error-page {
+      max-width: 520px;
+      margin: 3rem auto;
+      padding: 2rem;
+      background: #fff8f8;
+      border: 1px solid #e8c4c4;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .error-page h1 {
+      color: #a22;
+      margin-top: 0;
+      font-size: 1.35rem;
+    }
+    .error-page p {
+      font-size: 1.05rem;
+      margin: 1rem 0 1.5rem;
+      line-height: 1.5;
+    }
+    .error-code {
+      color: #888;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="error-page">
+    <p class="error-code"><%= status %></p>
+    <h1><%= title %></h1>
+    <p><%= message %></p>
+    <a class="btn" href="/subscriptions">До списку абонементів</a>
+  </div>
+</body>
+</html>

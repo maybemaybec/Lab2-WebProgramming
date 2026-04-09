@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/subscriptions.css" />
+</head>
+<body>
+  <h1><%= title %></h1>
+  <% if (error) { %>
+    <p class="err"><%= error %></p>
+  <% } %>
+
+  <% if (sub && sub.user && sub.gym) { %>
+    <section class="detail-block" aria-label="Повні дані відвідувача та залу">
+      <h2>Зв’язані сутності (повністю)</h2>
+      <p class="detail-line">
+        <strong>Відвідувач:</strong> <%= sub.user.name %>,
+        <strong>телефон:</strong> <%= sub.user.phone %>,
+        <strong>id:</strong> <%= sub.user.id %>
+      </p>
+      <p class="detail-line">
+        <strong>Зал:</strong> <%= sub.gym.name %>,
+        <strong>адреса:</strong> <%= sub.gym.address %>,
+        <strong>id:</strong> <%= sub.gym.id %>
+      </p>
+    </section>
+  <% } %>
+
+  <h2 class="form-heading"><%= sub ? 'Редагування' : 'Створення' %></h2>
+  <form class="form" method="post" action="<%= action %>">
+    <label>
+      Тип абонемента
+      <select name="kind" required>
+        <option value="monthly" <%= sub && sub.kind === 'monthly' ? 'selected' : '' %>>місячний</option>
+        <option value="yearly" <%= sub && sub.kind === 'yearly' ? 'selected' : '' %>>річний</option>
+      </select>
+    </label>
+    <label>
+      Ціна
+      <input type="text" name="price" required placeholder="499.00" value="<%= sub ? sub.price : '' %>" />
+    </label>
+    <label>
+      Дата початку
+      <input
+        type="date"
+        name="start"
+        required
+        value="<%= sub ? (sub.start instanceof Date ? sub.start.toISOString().slice(0, 10) : sub.start) : '' %>"
+      />
+    </label>
+    <label>
+      Дата закінчення
+      <input
+        type="date"
+        name="end"
+        required
+        value="<%= sub ? (sub.end instanceof Date ? sub.end.toISOString().slice(0, 10) : sub.end) : '' %>"
+      />
+    </label>
+    <label>
+      Відвідувач
+      <select name="userId" required class="select-wide">
+        <% users.forEach(function (u) { %>
+          <option value="<%= u.id %>" <%= sub && ((sub.user && sub.user.id === u.id) || sub.userId === u.id) ? 'selected' : '' %>>
+            Відвідувач: <%= u.name %>, телефон: <%= u.phone %>, id: <%= u.id %>
+          </option>
+        <% }); %>
+      </select>
+    </label>
+    <label>
+      Спортзал
+      <select name="gymId" required class="select-wide">
+        <% gyms.forEach(function (g) { %>
+          <option value="<%= g.id %>" <%= sub && ((sub.gym && sub.gym.id === g.id) || sub.gymId === g.id) ? 'selected' : '' %>>
+            Зал: <%= g.name %>, адреса: <%= g.address %>, id: <%= g.id %>
+          </option>
+        <% }); %>
+      </select>
+    </label>
+    <div class="form-actions">
+      <button class="btn" type="submit">Зберегти</button>
+      <a class="btn btn--ghost" href="/subscriptions">До списку</a>
+    </div>
+  </form>
+</body>
+</html>
